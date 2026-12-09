@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snap Vanish</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;width:300px;padding:14px;box-sizing:border-box;font:13px/1.4 system-ui,sans-serif;background:#17181b;color:#e8e6e1}
+h1{font-size:15px;margin:0 0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:11px 0;gap:10px}
+label{color:#b9b5ab}
+input[type=range]{width:130px;accent-color:#d9a441}
+output{display:inline-block;min-width:34px;text-align:right;color:#e8e6e1}
+select{background:#2a2c31;color:#e8e6e1;border:1px solid #3a3d44;border-radius:6px;padding:4px 6px}
+button{flex:1;background:#d9a441;color:#1a1408;border:0;border-radius:6px;padding:8px 10px;font:600 13px system-ui;cursor:pointer}
+button.alt{background:#2a2c31;color:#e8e6e1}
+button:focus-visible,select:focus-visible,input:focus-visible+.sl{outline:2px solid #e8e6e1;outline-offset:2px}
+.btns{display:flex;gap:8px;margin-top:14px}
+.sw{position:relative;width:38px;height:22px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sl{position:absolute;inset:0;background:#3a3d44;border-radius:5px;pointer-events:none;transition:background .15s}
+.sl:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#e8e6e1;border-radius:3px;transition:transform .15s}
+.sw input:checked+.sl{background:#d9a441}
+.sw input:checked+.sl:before{transform:translateX(16px);background:#1a1408}
+.small{font-size:11.5px;color:#8c897f;margin:8px 0 0}
+#status{color:#b9b5ab}
+</style></head>
+<body>
+<h1>Snap Vanish</h1>
+<p class="small" id="status">Models: not checked yet</p>
+<div class="row"><label for="on">Enabled</label><span class="sw"><input type="checkbox" id="on"><span class="sl"></span></span></div>
+<div class="row"><label for="sens">Snap sensitivity</label><span><input type="range" id="sens" min="1" max="10" step="1"> <output id="sensv"></output></span></div>
+<div class="row"><label for="dur">Dust duration</label><span><input type="range" id="dur" min="1" max="6" step="0.5"> <output id="durv"></output></span></div>
+<div class="row"><label for="dir">Dust direction</label>
+  <select id="dir"><option value="right">Right</option><option value="left">Left</option><option value="up">Up</option><option value="random">Random</option></select></div>
+<div class="btns"><button id="snap">Snap now</button><button id="recap" class="alt">Recapture room</button></div>
+<p class="small">Shortcut: Alt+Shift+S. Change it at chrome://extensions/shortcuts. To recapture, press the button, then step out of frame for 3 seconds.</p>
+<p class="small" id="msg"></p>
+<script src="popup.js"></script>
+</body></html>
